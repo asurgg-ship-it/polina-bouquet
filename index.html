@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+
+  <title>Для моей искорки ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #050505;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Georgia, serif;
+    }
+
+    .bouquet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate;
+}
+
+.bouquet::before {
+  content: "";
+  position: absolute;
+  width: 65vw;
+  height: 65vw;
+  max-width: 650px;
+  max-height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 65, 145, 0.20) 0%,
+    rgba(190, 35, 105, 0.09) 45%,
+    transparent 75%
+  );
+  filter: blur(45px);
+  z-index: -1;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #050505;
+      border: none;
+      outline: none;
+    }
+
+    .message {
+      position: absolute;
+      top: 5%;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      z-index: 2;
+      padding: 0 15px;
+
+      color: #ffd6e5;
+      font-size: clamp(25px, 5vw, 42px);
+      font-weight: normal;
+      letter-spacing: 2px;
+
+      text-shadow:
+        0 0 8px rgba(255, 125, 180, 0.8),
+        0 0 20px rgba(255, 80, 150, 0.5),
+        0 0 40px rgba(255, 80, 150, 0.3);
+
+      opacity: 0;
+      animation: appear 2.5s ease forwards;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particles::before,
+    .particles::after {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, #ffb6d5 70%, transparent),
+        radial-gradient(2px 2px at 30% 70%, #ff8fbd 70%, transparent),
+        radial-gradient(3px 3px at 60% 30%, #ffd6e5 70%, transparent),
+        radial-gradient(2px 2px at 80% 60%, #ff9bc5 70%, transparent),
+        radial-gradient(2px 2px at 45% 45%, #ffffff 70%, transparent);
+
+      background-size: 350px 400px;
+      opacity: 0.35;
+      animation: sparkle 18s linear infinite;
+    }
+
+    .particles::after {
+      background-size: 270px 330px;
+      opacity: 0.2;
+      animation: sparkle 25s linear infinite reverse;
+    }
+
+    @keyframes sparkle {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-180px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="bouquet">
+<div class="particles"></div>
+    <div class="message">
+      Для моей искорки
+    </div>
+
+    <video autoplay muted loop playsinline
+      disablepictureinpicture>
+      <source src="/bouquet-optimized.mp4" type="video/mp4">
+    </video>
+
+  </main>
+
+</body>
+</html>
