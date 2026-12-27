@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -17,6 +17,7 @@
 
     body {
       width: 100%;
+      height: 100vh;
       height: 100dvh;
       overflow: hidden;
       background: #050505;
@@ -27,44 +28,44 @@
     }
 
     .bouquet {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  isolation: isolate;
-}
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      isolation: isolate;
+    }
 
-.bouquet::before {
-  content: "";
-  position: absolute;
-  width: 65vw;
-  height: 65vw;
-  max-width: 650px;
-  max-height: 650px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 65, 145, 0.20) 0%,
-    rgba(190, 35, 105, 0.09) 45%,
-    transparent 75%
-  );
-  filter: blur(45px);
-  z-index: -1;
-  animation: glow 5s ease-in-out infinite alternate;
-}
+    .bouquet::before {
+      content: "";
+      position: absolute;
+      width: 65vw;
+      height: 65vw;
+      max-width: 650px;
+      max-height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 65, 145, 0.20) 0%,
+        rgba(190, 35, 105, 0.09) 45%,
+        transparent 75%
+      );
+      filter: blur(45px);
+      z-index: -1;
+      animation: glow 5s ease-in-out infinite alternate;
+    }
 
-@keyframes glow {
-  from {
-    opacity: 0.55;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
+    @keyframes glow {
+      from {
+        opacity: 0.55;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+    }
 
     video {
       display: block;
@@ -84,17 +85,14 @@
       text-align: center;
       z-index: 2;
       padding: 0 15px;
-
       color: #ffd6e5;
       font-size: clamp(25px, 5vw, 42px);
       font-weight: normal;
       letter-spacing: 2px;
-
       text-shadow:
         0 0 8px rgba(255, 125, 180, 0.8),
         0 0 20px rgba(255, 80, 150, 0.5),
         0 0 40px rgba(255, 80, 150, 0.3);
-
       opacity: 0;
       animation: appear 2.5s ease forwards;
     }
@@ -104,12 +102,12 @@
         opacity: 0;
         transform: translateY(-15px);
       }
-
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
+
     .particles {
       position: absolute;
       inset: 0;
@@ -129,7 +127,6 @@
         radial-gradient(3px 3px at 60% 30%, #ffd6e5 70%, transparent),
         radial-gradient(2px 2px at 80% 60%, #ff9bc5 70%, transparent),
         radial-gradient(2px 2px at 45% 45%, #ffffff 70%, transparent);
-
       background-size: 350px 400px;
       opacity: 0.35;
       animation: sparkle 18s linear infinite;
@@ -155,17 +152,61 @@
 <body>
 
   <main class="bouquet">
-<div class="particles"></div>
+
+    <div class="particles"></div>
+
     <div class="message">
       Для моей искорки
     </div>
 
-    <video autoplay muted loop playsinline
-      disablepictureinpicture>
-      <source src="./bouquet-optimized.mp4" type="video/mp4">
+    <video
+      id="bouquetVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      webkit-playsinline
+      disablepictureinpicture
+      preload="auto"
+    >
+      <source
+        src="./bouquet-phone.mp4"
+        type="video/mp4"
+        media="(max-width: 768px)"
+      >
+
+      <source
+        src="./bouquet-optimized.mp4"
+        type="video/mp4"
+      >
     </video>
 
   </main>
 
+  <script>
+    const video = document.getElementById("bouquetVideo");
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    function startBouquet() {
+      const playback = video.play();
+
+      if (playback !== undefined) {
+        playback.catch(() => {
+          console.log("Браузер пока не разрешил автоматическое воспроизведение.");
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", startBouquet);
+
+    video.addEventListener("canplay", startBouquet);
+
+    window.addEventListener("pageshow", startBouquet);
+  </script>
+
 </body>
 </html>
+```
